@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOP FASHION | توب فاشون</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bgmain: 'var(--tf-bg, #09090b)',
+            surface: 'var(--tf-surface, #141418)',
+            elevated: 'var(--tf-elevated, #1e1e24)',
+            borderline: 'var(--tf-border, #2e2e38)',
+            textmain: 'var(--tf-text, #f8fafc)',
+            textsec: 'var(--tf-text-sec, #cbd5e1)',
+            textmuted: 'var(--tf-text-muted, #a1a1aa)',
+            gold: 'var(--tf-gold, #d4af37)',
+            goldbright: 'var(--tf-gold-bright, #e5c158)',
+            inkdark: '#09090b'
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            tajawal: ['Tajawal', 'sans-serif'],
+            inter: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --tf-bg: #09090b;
+      --tf-surface: #141418;
+      --tf-elevated: #1e1e24;
+      --tf-border: #2e2e38;
+      --tf-text: #f8fafc;
+      --tf-text-sec: #cbd5e1;
+      --tf-text-muted: #a1a1aa;
+      --tf-gold: #d4af37;
+      --tf-gold-bright: #e5c158;
+      --tf-radius: 20px;
+      --tf-font-ar: 'Cairo', sans-serif;
+      --tf-font-en: 'Inter', sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--tf-bg);
+      color: var(--tf-text);
+      margin: 0;
+      overflow-x: hidden;
+    }
+    html[dir="rtl"] body { font-family: var(--tf-font-ar); }
+    html[dir="ltr"] body { font-family: var(--tf-font-en); }
+
+    /* Strict high-contrast form controls across every section, drawer, and modal */
+    input, textarea, select {
+      background-color: #1e1e24 !important;
+      color: #f8fafc !important;
+      border: 1px solid #3a3a46 !important;
+      border-radius: 12px;
+    }
+    input::placeholder, textarea::placeholder {
+      color: #a1a1aa !important;
+      opacity: 1;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none !important;
+      border-color: var(--tf-gold-bright) !important;
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.25) !important;
+    }
+    option {
+      background-color: #141418;
+      color: #f8fafc;
+    }
+
+    .tf-card {
+      background-color: var(--tf-surface);
+      border: 1px solid var(--tf-border);
+      border-radius: var(--tf-radius);
+    }
+    .tf-gold-btn {
+      background: linear-gradient(135deg, var(--tf-gold) 0%, var(--tf-gold-bright) 100%);
+      color: #09090b !important;
+      font-weight: 800;
+    }
+    .tf-gold-btn:hover { filter: brightness(1.07); }
+
+    .tf-size-pill {
+      min-width: 34px;
+      height: 25px;
+      padding: 0 7px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      background-color: #1e1e24;
+      color: #f8fafc;
+      border: 1px solid #3a3a46;
+      transition: all 0.15s ease;
+    }
+    .tf-size-pill.active {
+      background-color: var(--tf-gold-bright);
+      color: #09090b;
+      border-color: var(--tf-gold-bright);
+    }
+
+    .tf-swatch {
+      width: 19px;
+      height: 19px;
+      border-radius: 9999px;
+      border: 2px solid #52525b;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .tf-swatch.active {
+      border-color: var(--tf-gold-bright);
+      transform: scale(1.16);
+      box-shadow: 0 0 0 2px #09090b, 0 0 0 4px var(--tf-gold-bright);
+    }
+
+    .tf-overlay { z-index: 9999; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* High-contrast table & admin tabs */
+    .admin-tab-btn {
+      background-color: #1e1e24;
+      color: #cbd5e1;
+      border: 1px solid #2e2e38;
+    }
+    .admin-tab-btn.active {
+      background: linear-gradient(135deg, var(--tf-gold) 0%, var(--tf-gold-bright) 100%);
+      color: #09090b;
+      border-color: var(--tf-gold-bright);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 tf-overlay flex flex-col gap-2 pointer-events-none w-[92vw] max-w-md"></div>
+
+  <!-- Top Announcement Bar -->
+  <div id="announcement-bar" class="bg-elevated border-b border-borderline text-goldbright text-xs sm:text-sm py-2 px-4 text-center font-bold">
+    TOP FASHION • مصنع ملابس • قطاعي وجملة وستوك
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header id="main-header" class="sticky top-0 z-40 bg-bgmain/95 backdrop-blur border-b border-borderline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+        <!-- Brand -->
+        <button type="button" id="brand-home-btn" class="flex items-center gap-2.5 text-start shrink-0 cursor-pointer">
+          <div class="w-10 h-10 rounded-xl tf-gold-btn flex items-center justify-center shadow">
+            <i class="fa-solid fa-crown text-base"></i>
+          </div>
+          <div class="leading-tight">
+            <span id="header-brand-name" class="block text-base sm:text-xl font-extrabold text-textmain tracking-wide">TOP FASHION</span>
+            <span id="header-brand-sub" class="block text-[10px] sm:text-xs text-textsec font-semibold">مصنع ملابس • قطاعي وجملة وستوك</span>
+          </div>
+        </button>
+
+        <!-- Primary Navigation Links (Desktop) -->
+        <nav class="hidden lg:flex items-center gap-4 text-xs font-bold text-textsec">
+          <a href="#top-hero" class="hover:text-goldbright transition-colors" data-i18n="navHome">الرئيسية</a>
+          <button type="button" onclick="setSaleMode('retail'); scrollToCatalog();" class="hover:text-goldbright transition-colors cursor-pointer" data-i18n="navRetail">قطاعي</button>
+          <button type="button" onclick="setSaleMode('wholesale'); scrollToCatalog();" class="hover:text-goldbright transition-colors cursor-pointer" data-i18n="navWholesale">جملة</button>
+          <button type="button" onclick="filterStockClearance();" class="hover:text-goldbright transition-colors cursor-pointer" data-i18n="navStock">ستوك وتصفيات</button>
+          <a href="#new-designs-section" class="hover:text-goldbright transition-colors" data-i18n="navNewDesigns">التصميمات الجديدة</a>
+          <a href="#wholesale-order-section" class="hover:text-goldbright transition-colors" data-i18n="navWholesaleOrder">طلب الجملة</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button type="button" id="lang-toggle-btn" class="px-2.5 sm:px-3 py-2 rounded-xl bg-elevated hover:bg-surface text-textmain border border-borderline text-xs font-extrabold flex items-center gap-1.5 cursor-pointer">
+            <i class="fa-solid fa-globe text-goldbright"></i>
+            <span id="lang-btn-label">EN</span>
+          </button>
+          <button type="button" id="admin-toggle-btn" class="px-3 py-2 rounded-xl bg-elevated hover:border-gold text-textmain border border-borderline text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+            <i class="fa-solid fa-sliders text-goldbright"></i>
+            <span class="hidden sm:inline" data-i18n="adminPanel">لوحة التحكم</span>
+          </button>
+          <button type="button" id="cart-open-btn" class="px-3 sm:px-4 py-2 rounded-xl tf-gold-btn text-xs font-extrabold flex items-center gap-1.5 shadow cursor-pointer">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="hidden sm:inline" data-i18n="cart">السلة</span>
+            <span id="cart-badge" class="px-1.5 py-0.5 rounded-full bg-inkdark text-goldbright text-[10px] font-extrabold">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Quick Nav & Retail/Wholesale Bar -->
+      <div class="lg:hidden pb-2.5 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar text-xs font-bold">
+        <div class="flex items-center bg-surface p-1 rounded-full border border-borderline shrink-0">
+          <button type="button" id="mode-btn-retail-mob" onclick="setSaleMode('retail')" class="px-3 py-1 rounded-full transition-all" data-i18n="navRetail">قطاعي</button>
+          <button type="button" id="mode-btn-wholesale-mob" onclick="setSaleMode('wholesale')" class="px-3 py-1 rounded-full transition-all" data-i18n="navWholesale">جملة</button>
+        </div>
+        <div class="flex items-center gap-2 shrink-0 text-textsec">
+          <button type="button" onclick="filterStockClearance()" class="px-2.5 py-1 rounded-lg bg-elevated border border-borderline" data-i18n="navStock">ستوك وتصفيات</button>
+          <a href="#new-designs-section" class="px-2.5 py-1 rounded-lg bg-elevated border border-borderline" data-i18n="navNewDesigns">التصميمات الجديدة</a>
+          <a href="#wholesale-order-section" class="px-2.5 py-1 rounded-lg bg-elevated border border-borderline" data-i18n="navWholesaleOrder">طلب الجملة</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== STOREFRONT ==================== -->
+  <main id="store-view" class="flex-1">
+    <!-- Hero -->
+    <section id="top-hero" class="relative overflow-hidden border-b border-borderline">
+      <div id="hero-bg-img" class="absolute inset-0 opacity-25 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1600&q=80');"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-bgmain/70 via-bgmain/85 to-bgmain"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 flex flex-col lg:flex-row items-center justify-between gap-8">
+        <div class="max-w-2xl text-center lg:text-start">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-elevated border border-gold/50 text-goldbright text-xs font-extrabold mb-4">
+            <i class="fa-solid fa-sparkles"></i>
+            <span id="hero-pill-text">TOP FASHION • قطاعي وجملة وستوك</span>
+          </div>
+          <h1 id="hero-headline" class="text-3xl sm:text-5xl font-extrabold text-textmain leading-tight mb-4">
+            TOP FASHION — أناقة عصرية تجمع بين الفخامة والجودة جملة وقطاعي
+          </h1>
+          <p id="hero-subheadline" class="text-textsec text-sm sm:text-lg leading-relaxed mb-6">
+            تشكيلات متكاملة للنساء والرجال والأطفال مع عرض مباشر للمقاسات والألوان والاستوك وأسعار الجملة والقطاعي.
+          </p>
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+            <a href="#catalog-section" class="px-6 py-3 rounded-xl tf-gold-btn text-sm sm:text-base shadow-lg flex items-center gap-2">
+              <span data-i18n="shopNow">تسوّق التشكيلة الآن</span>
+              <i class="fa-solid fa-arrow-down text-xs"></i>
+            </a>
+            <button type="button" id="mode-btn-retail-desk" onclick="setSaleMode('retail')" class="px-5 py-3 rounded-xl bg-elevated text-textmain border border-borderline text-sm font-bold cursor-pointer">
+              <span data-i18n="modeRetailBtn">أسعار القطاعي</span>
+            </button>
+            <button type="button" id="mode-btn-wholesale-desk" onclick="setSaleMode('wholesale')" class="px-5 py-3 rounded-xl bg-elevated text-goldbright border border-gold/50 text-sm font-bold cursor-pointer">
+              <span data-i18n="modeWholesaleBtn">أسعار الجملة</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 w-full max-w-sm shrink-0">
+          <div class="tf-card p-4 text-center">
+            <p id="stat-models" class="text-2xl font-extrabold text-goldbright">12</p>
+            <p class="text-xs text-textsec font-semibold mt-1" data-i18n="statModels">موديل متاح</p>
+          </div>
+          <div class="tf-card p-4 text-center">
+            <p id="stat-stock-total" class="text-2xl font-extrabold text-emerald-400">240</p>
+            <p class="text-xs text-textsec font-semibold mt-1" data-i18n="statStock">قطعة بالاستوك</p>
+          </div>
+          <div class="tf-card p-4 text-center">
+            <p class="text-base font-extrabold text-textmain" data-i18n="statWholesale">جملة وقطاعي</p>
+            <p class="text-xs text-textmuted mt-1" data-i18n="statWholesaleSub">خصومات للتجار</p>
+          </div>
+          <div class="tf-card p-4 text-center">
+            <p class="text-base font-extrabold text-textmain" data-i18n="statShipping">شحن سريع</p>
+            <p class="text-xs text-textmuted mt-1" data-i18n="statShippingSub">لكل المحافظات</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Category Cards -->
+    <section id="departments-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+      <div class="flex items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-extrabold text-goldbright uppercase tracking-wider" data-i18n="deptBadge">الأقسام الرئيسية</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-textmain mt-1" data-i18n="deptTitle">نساء • رجال • أطفال • تصميمات جديدة</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <button type="button" onclick="goToCategory('women')" class="group relative h-64 tf-card overflow-hidden text-start cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80" alt="Women" onerror="this.src='https://placehold.co/800x600/141418/e5c158?text=Women'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-bgmain via-bgmain/45 to-transparent"></div>
+          <div class="absolute bottom-4 start-4 end-4">
+            <span id="dept-count-women" class="inline-block px-2.5 py-0.5 rounded-full tf-gold-btn text-[11px] mb-1.5">3</span>
+            <h3 class="text-xl font-extrabold text-textmain" data-i18n="catWomen">نساء</h3>
+            <p class="text-xs text-textsec" data-i18n="catWomenSub">فساتين، بيجامات، تريننجات وعبايات</p>
+          </div>
+        </button>
+
+        <button type="button" onclick="goToCategory('men')" class="group relative h-64 tf-card overflow-hidden text-start cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=900&q=80" alt="Men" onerror="this.src='https://placehold.co/800x600/141418/e5c158?text=Men'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-bgmain via-bgmain/45 to-transparent"></div>
+          <div class="absolute bottom-4 start-4 end-4">
+            <span id="dept-count-men" class="inline-block px-2.5 py-0.5 rounded-full tf-gold-btn text-[11px] mb-1.5">3</span>
+            <h3 class="text-xl font-extrabold text-textmain" data-i18n="catMen">رجال</h3>
+            <p class="text-xs text-textsec" data-i18n="catMenSub">سويت شيرت، قمصان، جواكت وبناطيل</p>
+          </div>
+        </button>
+
+        <button type="button" onclick="goToCategory('kids')" class="group relative h-64 tf-card overflow-hidden text-start cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=900&q=80" alt="Kids" onerror="this.src='https://placehold.co/800x600/141418/e5c158?text=Kids'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-bgmain via-bgmain/45 to-transparent"></div>
+          <div class="absolute bottom-4 start-4 end-4">
+            <span id="dept-count-kids" class="inline-block px-2.5 py-0.5 rounded-full tf-gold-btn text-[11px] mb-1.5">3</span>
+            <h3 class="text-xl font-extrabold text-textmain" data-i18n="catKids">أطفال</h3>
+            <p class="text-xs text-textsec" data-i18n="catKidsSub">بيجامات قطن، أطقم وجواكت دافئة</p>
+          </div>
+        </button>
+
+        <button type="button" onclick="goToCategory('new')" class="group relative h-64 tf-card overflow-hidden text-start cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=80" alt="New Designs" onerror="this.src='https://placehold.co/800x600/141418/e5c158?text=New'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-bgmain via-bgmain/45 to-transparent"></div>
+          <div class="absolute bottom-4 start-4 end-4">
+            <span id="dept-count-new" class="inline-block px-2.5 py-0.5 rounded-full tf-gold-btn text-[11px] mb-1.5">3</span>
+            <h3 class="text-xl font-extrabold text-textmain" data-i18n="catNew">التصميمات الجديدة</h3>
+            <p class="text-xs text-textsec" data-i18n="catNewSub">إصدارات حصرية وحجز مباشر</p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section id="catalog-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-textmain" data-i18n="catalogTitle">عرض المنتجات بالمقاسات والألوان والاستوك</h2>
+          <p id="mode-status-text" class="text-sm text-goldbright font-bold mt-1">الوضع الحالي: قطاعي (Retail)</p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input id="search-input" type="text" oninput="renderProducts()" placeholder="ابحث عن موديل..." data-i18n-placeholder="searchPlaceholder" class="px-4 py-2.5 text-sm sm:w-64" />
+          <select id="sort-select" onchange="renderProducts()" class="px-4 py-2.5 text-sm font-bold">
+            <option value="featured" data-i18n="sortFeatured">الترتيب: المميزة</option>
+            <option value="price-asc" data-i18n="sortPriceAsc">السعر: الأقل للأعلى</option>
+            <option value="price-desc" data-i18n="sortPriceDesc">السعر: الأعلى للأقل</option>
+            <option value="stock-desc" data-i18n="sortStockDesc">الأعلى في الاستوك</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Quick Style & Category Filter Pills -->
+      <div id="filter-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-6"></div>
+
+      <!-- Product Cards Grid -->
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+
+      <div id="products-empty" class="hidden tf-card p-12 text-center mt-6">
+        <p class="text-lg font-extrabold text-textmain mb-2" data-i18n="noProducts">لا توجد منتجات مطابقة</p>
+        <button type="button" onclick="resetFilters()" class="px-5 py-2.5 rounded-xl tf-gold-btn text-sm cursor-pointer" data-i18n="showAll">عرض الكل</button>
+      </div>
+    </section>
+
+    <!-- Dedicated New Designs Section + Standalone Order Form -->
+    <section id="new-designs-section" class="bg-surface border-y border-borderline py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-elevated border border-gold/50 text-goldbright text-xs font-extrabold mb-2" data-i18n="ndBadge">قسم التصميمات الجديدة</span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-textmain" data-i18n="ndTitle">أحدث التصميمات ونموذج الطلب المستقل</h2>
+            <p class="text-sm text-textsec mt-1" data-i18n="ndSub">اختر تصميماً جديداً أو أرسل طلب أوردر مخصص بالمقاسات والألوان والكمية.</p>
+          </div>
+          <a href="#new-design-order-form" class="px-5 py-2.5 rounded-xl tf-gold-btn text-xs sm:text-sm w-fit" data-i18n="ndJumpBtn">انتقل لنموذج الطلب</a>
+        </div>
+
+        <div id="new-designs-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10"></div>
+
+        <!-- Standalone New Designs Order Form -->
+        <div id="new-design-order-form" class="tf-card p-6 sm:p-8">
+          <h3 class="text-xl font-extrabold text-textmain mb-1" data-i18n="ndFormTitle">نموذج طلب أوردر للتصميمات الجديدة</h3>
+          <p class="text-xs sm:text-sm text-textsec mb-6" data-i18n="ndFormSub">يُحفظ الطلب مباشرة في لوحة التحكم داخل تبويب الطلبات.</p>
+
+          <form onsubmit="submitNewDesignOrder(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-textsec mb-1.5" data-i18n="lblName">الاسم بالكامل *</label>
+              <input id="nd-name" type="text" required placeholder="مثال: سارة أحمد" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-textsec mb-1.5" data-i18n="lblPhone">رقم الهاتف / واتساب *</label>
+              <input id="nd-phone" type="tel" required dir="ltr" placeholder="01012345678" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-textsec mb-1.5" data-i18n="lblModelCode">الموديل / الكود *</label>
+              <input id="nd-model" type="text" required placeholder="TF-NEW-01" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-textsec mb-1.5" data-i18n="lblSizesColors">المقاسات والألوان *</label>
+              <input id="nd-variants" type="text" required placeholder="M, L, XL — أسود / ذهبي" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-textsec mb-1.5" data-i18n="lblQty">الكمية *</label>
+              <input id="nd-qty" type="number" min="1" value="6" required />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-textsec mb-1.5" data-i18n="lblOrderType">نوع الطلب</label>
+              <select id="nd-type">
+                <option value="retail" data-i18n="optRetail">قطاعي</option>
+                <option value="wholesale" data-i18n="optWholesale">جملة</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2 lg:col-span-3">
+              <label class="block text-xs font-bold text-textsec mb-1.5" data-i18n="lblNotes">ملاحظات أو تعديلات إضافية</label>
+              <textarea id="nd-notes" rows="2" placeholder="اكتب تفاصيل القماش أو التعديلات المطلوبة..."></textarea>
+            </div>
+            <div class="sm:col-span-2 lg:col-span-3 flex justify-end">
+              <button type="submit" class="px-7 py-3 rounded-xl tf-gold-btn text-sm cursor-pointer flex items-center gap-2">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span data-i18n="ndSubmit">إرسال طلب التصميم الجديد</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dedicated Wholesale Bulk Order Section -->
+    <section id="wholesale-order-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="tf-card p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-5 gap-8 items-center">
+        <div class="lg:col-span-2 space-y-3">
+          <span class="inline-block px-3 py-1 rounded-full bg-elevated border border-gold/50 text-goldbright text-xs font-extrabold" data-i18n="whBadge">جملة وتجار</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-textmain" data-i18n="whTitle">نموذج طلب جملة مباشر</h2>
+          <p class="text-sm text-textsec leading-relaxed" data-i18n="whSub">اطلب كميات الجملة والمحلات مباشرة من المصنع مع إمكانية تشكيل المقاسات والألوان.</p>
+        </div>
+
+        <form onsubmit="submitWholesaleOrder(event)" class="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-textsec mb-1.5" data-i18n="lblMerchant">اسم التاجر / المحل *</label>
+            <input id="wh-merchant" type="text" required placeholder="مثال: بوتيك النخبة" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-textsec mb-1.5" data-i18n="lblPhone">رقم الهاتف / واتساب *</label>
+            <input id="wh-phone" type="tel" required dir="ltr" placeholder="01012345678" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-textsec mb-1.5" data-i18n="lblGov">المحافظة *</label>
+            <input id="wh-gov" type="text" required placeholder="القاهرة / الإسكندرية" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-textsec mb-1.5" data-i18n="lblTotalQty">إجمالي الكمية *</label>
+            <input id="wh-qty" type="number" min="6" value="24" required />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-textsec mb-1.5" data-i18n="lblWhModels">الموديلات والمقاسات المطلوبة *</label>
+            <textarea id="wh-models" rows="2" required placeholder="اكتب أسماء الموديلات أو الأكواد وتوزيع المقاسات..."></textarea>
+          </div>
+          <div class="sm:col-span-2">
+            <button type="submit" class="w-full py-3 rounded-xl tf-gold-btn text-sm cursor-pointer flex items-center justify-center gap-2">
+              <i class="fa-solid fa-boxes-stacked"></i>
+              <span data-i18n="whSubmit">إرسال طلب الجملة</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-surface border-t border-borderline py-6 text-xs sm:text-sm text-textsec mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p id="footer-copy">© 2026 TOP FASHION — جميع الحقوق محفوظة</p>
+      <p id="footer-contact" dir="ltr" class="text-goldbright font-bold">+20 100 000 0000</p>
+    </div>
+  </footer>
+
+  <!-- ==================== SLIDE-OVER CART & CHECKOUT DRAWER ==================== -->
+  <div id="cart-drawer" role="dialog" aria-modal="true" aria-hidden="true" class="hidden fixed inset-0 tf-overlay bg-black/75 backdrop-blur-sm flex justify-end">
+    <div onclick="closeCart()" class="flex-1"></div>
+    <div class="bg-surface border-s border-borderline w-full max-w-md h-full flex flex-col shadow-2xl">
+      <div class="p-5 border-b border-borderline bg-elevated flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-textmain flex items-center gap-2">
+          <i class="fa-solid fa-cart-shopping text-goldbright"></i>
+          <span data-i18n="cartTitle">سلة التسوق وإتمام الطلب</span>
+        </h3>
+        <button type="button" onclick="closeCart()" class="w-9 h-9 rounded-xl bg-surface text-textmain border border-borderline cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="cart-items" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+
+      <form id="cart-checkout-form" onsubmit="submitCartOrder(event)" class="p-5 bg-elevated border-t border-borderline space-y-3">
+        <div class="grid grid-cols-2 gap-2.5">
+          <input id="chk-name" type="text" required placeholder="الاسم بالكامل *" data-i18n-placeholder="phName" class="px-3 py-2 text-xs" />
+          <input id="chk-phone" type="tel" required dir="ltr" placeholder="01012345678 *" class="px-3 py-2 text-xs" />
+        </div>
+        <select id="chk-gov" onchange="renderCart()" class="w-full px-3 py-2 text-xs font-bold">
+          <option value="cairo" data-i18n="govCairo">القاهرة والجيزة</option>
+          <option value="alex" data-i18n="govAlex">الإسكندرية والدلتا</option>
+          <option value="upper" data-i18n="govUpper">الصعيد والبحر الأحمر</option>
+        </select>
+        <input id="chk-address" type="text" required placeholder="العنوان بالتفصيل *" data-i18n-placeholder="phAddress" class="w-full px-3 py-2 text-xs" />
+
+        <div class="space-y-1 text-xs pt-1">
+          <div class="flex justify-between text-textsec">
+            <span data-i18n="subtotal">المجموع الفرعي</span>
+            <span id="cart-subtotal" class="font-bold text-textmain">0 ج.م</span>
+          </div>
+          <div class="flex justify-between text-textsec">
+            <span data-i18n="shippingFee">مصاريف الشحن</span>
+            <span id="cart-shipping" class="font-bold text-textmain">0 ج.م</span>
+          </div>
+          <div class="flex justify-between text-sm font-extrabold text-goldbright pt-1.5 border-t border-borderline">
+            <span data-i18n="grandTotal">الإجمالي النهائي</span>
+            <span id="cart-total">0 ج.م</span>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl tf-gold-btn text-sm cursor-pointer" data-i18n="confirmOrder">تأكيد الطلب وخصم الاستوك</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN PANEL & DESIGN STUDIO MODAL ==================== -->
+  <div id="admin-modal" role="dialog" aria-modal="true" aria-hidden="true" class="hidden fixed inset-0 tf-overlay bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-bgmain border border-borderline rounded-3xl w-full max-w-6xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+      <!-- Modal Header -->
+      <div class="p-4 sm:p-5 bg-surface border-b border-borderline flex items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg sm:text-2xl font-extrabold text-textmain" data-i18n="adminTitle">لوحة التحكم واستوديو التصميمات</h2>
+          <p class="text-xs text-textsec" data-i18n="adminSub">تحكم كامل في المنتجات، الاستوك، الطلبات، الألوان، والنسخ الاحتياطي</p>
+        </div>
+        <button type="button" onclick="closeAdminModal()" class="w-10 h-10 rounded-xl bg-elevated text-textmain border border-borderline hover:border-gold cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Tabs Bar -->
+      <div class="px-4 sm:px-5 py-3 bg-surface border-b border-borderline flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <button type="button" data-admin-tab="products" onclick="switchAdminTab('products')" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap cursor-pointer" data-i18n="tabProducts">المنتجات</button>
+        <button type="button" data-admin-tab="stock" onclick="switchAdminTab('stock')" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap cursor-pointer" data-i18n="tabStock">إدارة الاستوك</button>
+        <button type="button" data-admin-tab="orders" onclick="switchAdminTab('orders')" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap cursor-pointer" data-i18n="tabOrders">الطلبات</button>
+        <button type="button" data-admin-tab="studio" onclick="switchAdminTab('studio')" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap cursor-pointer" data-i18n="tabStudio">استوديو التصميمات</button>
+        <button type="button" data-admin-tab="settings" onclick="switchAdminTab('settings')" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap cursor-pointer" data-i18n="tabSettings">الإعدادات</button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
+        <!-- TAB: PRODUCTS -->
+        <div id="admin-tab-products" class="admin-panel space-y-5">
+          <form onsubmit="saveAdminProduct(event)" class="tf-card p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <input type="hidden" id="ap-id" />
+            <input id="ap-name-ar" type="text" required placeholder="اسم المنتج (عربي) *" class="px-3 py-2 text-xs" />
+            <input id="ap-name-en" type="text" required placeholder="Product Name (EN) *" class="px-3 py-2 text-xs" />
+            <select id="ap-cat" class="px-3 py-2 text-xs font-bold">
+              <option value="women">نساء / Women</option>
+              <option value="men">رجال / Men</option>
+              <option value="kids">أطفال / Kids</option>
+              <option value="new">التصميمات الجديدة / New</option>
+            </select>
+            <select id="ap-style" class="px-3 py-2 text-xs font-bold">
+              <option value="pajamas">بيجامات</option>
+              <option value="tracksuits">تريننجات</option>
+              <option value="sweatshirts">سويت شيرت</option>
+              <option value="evening">مسائي</option>
+              <option value="jeans">جينزات وكتان</option>
+            </select>
+            <input id="ap-retail" type="number" min="0" required placeholder="سعر القطاعي *" class="px-3 py-2 text-xs" />
+            <input id="ap-wholesale" type="number" min="0" required placeholder="سعر الجملة *" class="px-3 py-2 text-xs" />
+            <input id="ap-moq" type="number" min="1" value="6" required placeholder="الحد الأدنى للجملة (MOQ) *" class="px-3 py-2 text-xs" />
+            <input id="ap-stock" type="number" min="0" value="20" required placeholder="الاستوك *" class="px-3 py-2 text-xs" />
+            <input id="ap-sizes" type="text" value="S, M, L, XL, XXL" placeholder="المقاسات (S, M, L)" class="px-3 py-2 text-xs" />
+            <input id="ap-colors" type="text" value="#09090b, #d4af37, #f8fafc" placeholder="الألوان HEX" class="px-3 py-2 text-xs" />
+            <input id="ap-image" type="url" dir="ltr" placeholder="رابط الصورة URL" class="px-3 py-2 text-xs lg:col-span-2" />
+            <div class="sm:col-span-2 lg:col-span-4 flex items-center justify-end gap-2">
+              <button type="button" onclick="clearAdminProductForm()" class="px-4 py-2 rounded-xl bg-elevated text-textsec border border-borderline text-xs font-bold cursor-pointer" data-i18n="clearBtn">تفريغ</button>
+              <button type="submit" class="px-5 py-2 rounded-xl tf-gold-btn text-xs cursor-pointer" data-i18n="saveProductBtn">حفظ المنتج</button>
+            </div>
+          </form>
+
+          <div class="overflow-x-auto tf-card">
+            <table class="w-full text-xs sm:text-sm text-start">
+              <thead class="bg-elevated text-goldbright border-b border-borderline">
+                <tr>
+                  <th class="px-4 py-3 text-start" data-i18n="colProduct">المنتج</th>
+                  <th class="px-4 py-3 text-start" data-i18n="colCat">القسم</th>
+                  <th class="px-4 py-3 text-start" data-i18n="colRetail">قطاعي</th>
+                  <th class="px-4 py-3 text-start" data-i18n="colWholesale">جملة / MOQ</th>
+                  <th class="px-4 py-3 text-start" data-i18n="colStock">الاستوك</th>
+                  <th class="px-4 py-3 text-center" data-i18n="colActions">إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="admin-products-tbody" class="divide-y divide-borderline text-textmain"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB: STOCK -->
+        <div id="admin-tab-stock" class="admin-panel hidden space-y-4">
+          <div class="overflow-x-auto tf-card">
+            <table class="w-full text-xs sm:text-sm text-start">
+              <thead class="bg-elevated text-goldbright border-b border-borderline">
+                <tr>
+                  <th class="px-4 py-3 text-start" data-i18n="colProduct">المنتج</th>
+                  <th class="px-4 py-3 text-start" data-i18n="colAlert">تنبيه الاستوك</th>
+                  <th class="px-4 py-3 text-center" data-i18n="colAdjust">تعديل سريع</th>
+                </tr>
+              </thead>
+              <tbody id="admin-stock-tbody" class="divide-y divide-borderline text-textmain"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB: ORDERS -->
+        <div id="admin-tab-orders" class="admin-panel hidden grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div class="tf-card p-4 space-y-3">
+            <h3 class="text-sm font-extrabold text-goldbright" data-i18n="ordRetail">طلبات السلة (قطاعي/جملة)</h3>
+            <div id="admin-orders-retail" class="space-y-2.5 text-xs"></div>
+          </div>
+          <div class="tf-card p-4 space-y-3">
+            <h3 class="text-sm font-extrabold text-goldbright" data-i18n="ordWholesale">طلبات الجملة المباشرة</h3>
+            <div id="admin-orders-wholesale" class="space-y-2.5 text-xs"></div>
+          </div>
+          <div class="tf-card p-4 space-y-3">
+            <h3 class="text-sm font-extrabold text-goldbright" data-i18n="ordNew">طلبات التصميمات الجديدة</h3>
+            <div id="admin-orders-new" class="space-y-2.5 text-xs"></div>
+          </div>
+        </div>
+
+        <!-- TAB: DESIGN STUDIO -->
+        <div id="admin-tab-studio" class="admin-panel hidden space-y-5">
+          <div class="tf-card p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <label class="flex items-center justify-between text-xs font-bold text-textmain">
+              <span data-i18n="dsBg">الخلفية (#09090b)</span>
+              <input id="ds-bg" type="color" value="#09090b" oninput="applyStudioFromInputs()" class="w-12 h-9 p-0 border-0 cursor-pointer" />
+            </label>
+            <label class="flex items-center justify-between text-xs font-bold text-textmain">
+              <span data-i18n="dsSurface">الكروت (#141418)</span>
+              <input id="ds-surface" type="color" value="#141418" oninput="applyStudioFromInputs()" class="w-12 h-9 p-0 border-0 cursor-pointer" />
+            </label>
+            <label class="flex items-center justify-between text-xs font-bold text-textmain">
+              <span data-i18n="dsGold">الذهبي (#d4af37)</span>
+              <input id="ds-gold" type="color" value="#d4af37" oninput="applyStudioFromInputs()" class="w-12 h-9 p-0 border-0 cursor-pointer" />
+            </label>
+            <div>
+              <label class="block text-xs font-bold text-textsec mb-1" data-i18n="dsFont">الخط العربي</label>
+              <select id="ds-font" onchange="applyStudioFromInputs()" class="w-full px-3 py-2 text-xs font-bold">
+                <option value="'Cairo', sans-serif">Cairo</option>
+                <option value="'Tajawal', sans-serif">Tajawal</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-textsec mb-1" data-i18n="dsRadius">استدارة الحواف (px)</label>
+              <input id="ds-radius" type="number" min="6" max="32" value="20" oninput="applyStudioFromInputs()" class="w-full px-3 py-2 text-xs" />
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="exportBackupJSON()" class="px-3.5 py-2 rounded-xl bg-elevated text-goldbright border border-gold/50 text-xs font-bold cursor-pointer" data-i18n="exportJson">تصدير JSON</button>
+              <label class="px-3.5 py-2 rounded-xl bg-elevated text-textmain border border-borderline text-xs font-bold cursor-pointer">
+                <span data-i18n="importJson">استيراد JSON</span>
+                <input type="file" accept=".json,application/json" onchange="importBackupJSON(event)" class="hidden" />
+              </label>
+              <button type="button" onclick="resetAllDefaults()" class="px-3.5 py-2 rounded-xl bg-red-950 text-red-200 border border-red-700 text-xs font-bold cursor-pointer" data-i18n="resetDefaults">استعادة الافتراضي</button>
+            </div>
+          </div>
+
+          <div class="tf-card p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs font-bold text-textmain">
+            <label class="flex items-center gap-2 cursor-pointer"><input id="vis-dept" type="checkbox" checked onchange="applyStudioFromInputs()" /> <span data-i18n="visDept">بطاقات الأقسام</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="vis-nd" type="checkbox" checked onchange="applyStudioFromInputs()" /> <span data-i18n="visNd">قسم التصميمات الجديدة</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="vis-wh" type="checkbox" checked onchange="applyStudioFromInputs()" /> <span data-i18n="visWh">نموذج طلب الجملة</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="vis-stock" type="checkbox" checked onchange="applyStudioFromInputs()" /> <span data-i18n="visStock">شريط الاستوك</span></label>
+          </div>
+        </div>
+
+        <!-- TAB: SETTINGS -->
+        <div id="admin-tab-settings" class="admin-panel hidden">
+          <form onsubmit="saveSettingsForm(event)" class="tf-card p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-textsec mb-1" data-i18n="setBrand">اسم البراند</label>
+              <input id="set-brand" type="text" required class="w-full px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-textsec mb-1" data-i18n="setWhatsapp">رقم الواتساب</label>
+              <input id="set-whatsapp" type="text" required dir="ltr" class="w-full px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-textsec mb-1" data-i18n="setShipCairo">شحن القاهرة والجيزة</label>
+              <input id="set-ship-cairo" type="number" min="0" required class="w-full px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-textsec mb-1" data-i18n="setShipAlex">شحن الإسكندرية والدلتا</label>
+              <input id="set-ship-alex" type="number" min="0" required class="w-full px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-textsec mb-1" data-i18n="setShipUpper">شحن الصعيد والبحر الأحمر</label>
+              <input id="set-ship-upper" type="number" min="0" required class="w-full px-3 py-2 text-xs" />
+            </div>
+            <div class="flex items-end">
+              <button type="submit" class="w-full py-2.5 rounded-xl tf-gold-btn text-xs cursor-pointer" data-i18n="saveSettings">حفظ الإعدادات</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const KEYS = {
+      products: 'tf_final_products_v1',
+      orders: 'tf_final_orders_v1',
+      wholesale: 'tf_final_wholesale_v1',
+      newDesigns: 'tf_final_new_orders_v1',
+      cart: 'tf_final_cart_v1',
+      settings: 'tf_final_settings_v1',
+      studio: 'tf_final_studio_v1'
+    };
+
+    const DEFAULT_SETTINGS = {
+      brand: 'TOP FASHION',
+      whatsapp: '+20 100 000 0000',
+      shipCairo: 60,
+      shipAlex: 80,
+      shipUpper: 105
+    };
+
+    const DEFAULT_STUDIO = {
+      bg: '#09090b',
+      surface: '#141418',
+      gold: '#d4af37',
+      font: "'Cairo', sans-serif",
+      radius: 20,
+      visDept: true,
+      visNd: true,
+      visWh: true,
+      visStock: true
+    };
+
+    const DEFAULT_PRODUCTS = [
+      { id: 'p1', nameAr: 'سويت شيرت ميلتون أوفر سايز', nameEn: 'Oversized Melton Sweatshirt', category: 'men', style: 'sweatshirts', retailPrice: 380, wholesalePrice: 260, moq: 12, stock: 34, sizes: ['M', 'L', 'XL', 'XXL'], colors: ['#71717a', '#f8fafc', '#09090b'], image: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80' },
+      { id: 'p2', nameAr: 'تريننج بولر دافئ', nameEn: 'Polar Warm Tracksuit', category: 'women', style: 'tracksuits', retailPrice: 620, wholesalePrice: 430, moq: 8, stock: 18, sizes: ['S', 'M', 'L', 'XL', 'XXL'], colors: ['#d4af37', '#475569', '#09090b'], image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80' },
+      { id: 'p3', nameAr: 'بيجامة قطيفة شتوي فاخرة', nameEn: 'Winter Velvet Pajama Set', category: 'women', style: 'pajamas', retailPrice: 495, wholesalePrice: 340, moq: 10, stock: 8, sizes: ['M', 'L', 'XL', 'XXL'], colors: ['#e11d48', '#1e3a8a', '#f5f5f4'], image: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80' },
+      { id: 'p4', nameAr: 'بيجامة أطفال قطن ناعم', nameEn: 'Kids Cotton Pajama Set', category: 'kids', style: 'pajamas', retailPrice: 310, wholesalePrice: 210, moq: 12, stock: 29, sizes: ['4Y', '6Y', '8Y', '10Y'], colors: ['#38bdf8', '#f59e0b', '#f8fafc'], image: 'https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=700&q=80' },
+      { id: 'p5', nameAr: 'قميص كتان رجالي كلاسيك', nameEn: 'Classic Men Linen Shirt', category: 'men', style: 'jeans', retailPrice: 680, wholesalePrice: 450, moq: 10, stock: 42, sizes: ['M', 'L', 'XL', 'XXL'], colors: ['#f8fafc', '#d6d3d1', '#09090b'], image: 'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=700&q=80' },
+      { id: 'p6', nameAr: 'جاكت أطفال مبطن فرو', nameEn: 'Kids Fleece Jacket', category: 'kids', style: 'sweatshirts', retailPrice: 540, wholesalePrice: 365, moq: 8, stock: 6, sizes: ['4Y', '6Y', '8Y', '10Y'], colors: ['#991b1b', '#09090b', '#d4af37'], image: 'https://images.unsplash.com/photo-1503944583220-79d8926ad5e2?auto=format&fit=crop&w=700&q=80' },
+      { id: 'p7', nameAr: 'عباية لينن تصميم جديد', nameEn: 'Signature Linen Abaya — New', category: 'new', style: 'evening', retailPrice: 1580, wholesalePrice: 1050, moq: 6, stock: 21, sizes: ['S', 'M', 'L', 'XL'], colors: ['#09090b', '#d4af37', '#e7e5e4'], image: 'https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?auto=format&fit=crop&w=700&q=80' },
+      { id: 'p8', nameAr: 'طقم أوروبي تصميم جديد', nameEn: 'Tailored Co-ord Set — New', category: 'new', style: 'tracksuits', retailPrice: 1450, wholesalePrice: 980, moq: 6, stock: 15, sizes: ['S', 'M', 'L', 'XL'], colors: ['#d4af37', '#27272a'], image: 'https://images.unsplash.com/photo-1564257631407-4deb1f99d992?auto=format&fit=crop&w=700&q=80' },
+      { id: 'p9', nameAr: 'معطف صوف تصميم جديد', nameEn: 'Wool Overcoat — New', category: 'new', style: 'evening', retailPrice: 2100, wholesalePrice: 1420, moq: 5, stock: 9, sizes: ['M', 'L', 'XL'], colors: ['#09090b', '#78350f'], image: 'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=700&q=80' }
+    ];
+
+    const FILTER_PILLS = [
+      { id: 'all', type: 'cat', ar: 'الكل', en: 'All' },
+      { id: 'women', type: 'cat', ar: 'نسائي', en: 'Women' },
+      { id: 'men', type: 'cat', ar: 'رجالي', en: 'Men' },
+      { id: 'kids', type: 'cat', ar: 'أطفالي', en: 'Kids' },
+      { id: 'pajamas', type: 'style', ar: 'بيجامات', en: 'Pajamas' },
+      { id: 'tracksuits', type: 'style', ar: 'تريننجات', en: 'Tracksuits' },
+      { id: 'sweatshirts', type: 'style', ar: 'سويت شيرت', en: 'Sweatshirts' },
+      { id: 'evening', type: 'style', ar: 'مسائي', en: 'Evening' },
+      { id: 'jeans', type: 'style', ar: 'جينزات وكتان', en: 'Denim & Linen' }
+    ];
+
+    const I18N = {
+      ar: {
+        navHome: 'الرئيسية', navRetail: 'قطاعي', navWholesale: 'جملة', navStock: 'ستوك وتصفيات',
+        navNewDesigns: 'التصميمات الجديدة', navWholesaleOrder: 'طلب الجملة', adminPanel: 'لوحة التحكم', cart: 'السلة',
+        shopNow: 'تسوّق التشكيلة الآن', modeRetailBtn: 'أسعار القطاعي', modeWholesaleBtn: 'أسعار الجملة',
+        statModels: 'موديل متاح', statStock: 'قطعة بالاستوك', statWholesale: 'جملة وقطاعي', statWholesaleSub: 'خصومات للتجار',
+        statShipping: 'شحن سريع', statShippingSub: 'لكل المحافظات', deptBadge: 'الأقسام الرئيسية',
+        deptTitle: 'نساء • رجال • أطفال • تصميمات جديدة', catWomen: 'نساء', catWomenSub: 'فساتين، بيجامات، تريننجات وعبايات',
+        catMen: 'رجال', catMenSub: 'سويت شيرت، قمصان، جواكت وبناطيل', catKids: 'أطفال', catKidsSub: 'بيجامات قطن، أطقم وجواكت دافئة',
+        catNew: 'التصميمات الجديدة', catNewSub: 'إصدارات حصرية وحجز مباشر',
+        catalogTitle: 'عرض المنتجات بالمقاسات والألوان والاستوك', searchPlaceholder: 'ابحث عن موديل...',
+        sortFeatured: 'الترتيب: المميزة', sortPriceAsc: 'السعر: الأقل للأعلى', sortPriceDesc: 'السعر: الأعلى للأقل', sortStockDesc: 'الأعلى في الاستوك',
+        noProducts: 'لا توجد منتجات مطابقة', showAll: 'عرض الكل', inStock: 'الاستوك:', lowStock: 'منخفض', outOfStock: 'نفد',
+        moq: 'أقل جملة:', addToCart: 'أضف للسلة', sizeLbl: 'المقاس:', colorLbl: 'اللون:',
+        ndBadge: 'قسم التصميمات الجديدة', ndTitle: 'أحدث التصميمات ونموذج الطلب المستقل',
+        ndSub: 'اختر تصميماً جديداً أو أرسل طلب أوردر مخصص بالمقاسات والألوان والكمية.', ndJumpBtn: 'انتقل لنموذج الطلب',
+        ndFormTitle: 'نموذج طلب أوردر للتصميمات الجديدة', ndFormSub: 'يُحفظ الطلب مباشرة في لوحة التحكم داخل تبويب الطلبات.',
+        lblName: 'الاسم بالكامل *', lblPhone: 'رقم الهاتف / واتساب *', lblModelCode: 'الموديل / الكود *',
+        lblSizesColors: 'المقاسات والألوان *', lblQty: 'الكمية *', lblOrderType: 'نوع الطلب', optRetail: 'قطاعي', optWholesale: 'جملة',
+        lblNotes: 'ملاحظات أو تعديلات إضافية', ndSubmit: 'إرسال طلب التصميم الجديد', orderDesign: 'اطلب هذا التصميم',
+        whBadge: 'جملة وتجار', whTitle: 'نموذج طلب جملة مباشر', whSub: 'اطلب كميات الجملة والمحلات مباشرة من المصنع مع إمكانية تشكيل المقاسات والألوان.',
+        lblMerchant: 'اسم التاجر / المحل *', lblGov: 'المحافظة *', lblTotalQty: 'إجمالي الكمية *', lblWhModels: 'الموديلات والمقاسات المطلوبة *', whSubmit: 'إرسال طلب الجملة',
+        cartTitle: 'سلة التسوق وإتمام الطلب', phName: 'الاسم بالكامل *', phAddress: 'العنوان بالتفصيل *',
+        govCairo: 'القاهرة والجيزة', govAlex: 'الإسكندرية والدلتا', govUpper: 'الصعيد والبحر الأحمر',
+        subtotal: 'المجموع الفرعي', shippingFee: 'مصاريف الشحن', grandTotal: 'الإجمالي النهائي', confirmOrder: 'تأكيد الطلب وخصم الاستوك',
+        adminTitle: 'لوحة التحكم واستوديو التصميمات', adminSub: 'تحكم كامل في المنتجات، الاستوك، الطلبات، الألوان، والنسخ الاحتياطي',
+        tabProducts: 'المنتجات', tabStock: 'إدارة الاستوك', tabOrders: 'الطلبات', tabStudio: 'استوديو التصميمات', tabSettings: 'الإعدادات',
+        clearBtn: 'تفريغ', saveProductBtn: 'حفظ المنتج', colProduct: 'المنتج', colCat: 'القسم', colRetail: 'قطاعي', colWholesale: 'جملة / MOQ',
+        colStock: 'الاستوك', colActions: 'إجراءات', colAlert: 'تنبيه الاستوك', colAdjust: 'تعديل سريع',
+        ordRetail: 'طلبات السلة (قطاعي/جملة)', ordWholesale: 'طلبات الجملة المباشرة', ordNew: 'طلبات التصميمات الجديدة',
+        dsBg: 'الخلفية (#09090b)', dsSurface: 'الكروت (#141418)', dsGold: 'الذهبي (#d4af37)', dsFont: 'الخط العربي', dsRadius: 'استدارة الحواف (px)',
+        exportJson: 'تصدير JSON', importJson: 'استيراد JSON', resetDefaults: 'استعادة الافتراضي',
+        visDept: 'بطاقات الأقسام', visNd: 'قسم التصميمات الجديدة', visWh: 'نموذج طلب الجملة', visStock: 'شريط الاستوك',
+        setBrand: 'اسم البراند', setWhatsapp: 'رقم الواتساب', setShipCairo: 'شحن القاهرة والجيزة', setShipAlex: 'شحن الإسكندرية والدلتا', setShipUpper: 'شحن الصعيد والبحر الأحمر', saveSettings: 'حفظ الإعدادات',
+        toastAdded: 'تمت الإضافة إلى السلة', toastSaved: 'تم الحفظ بنجاح', toastDeleted: 'تم الحذف', toastOrderOk: 'تم تسجيل الطلب وخصم الاستوك', toastReset: 'تمت استعادة البيانات الافتراضية'
+      },
+      en: {
+        navHome: 'Home', navRetail: 'Retail', navWholesale: 'Wholesale', navStock: 'Stock & Clearance',
+        navNewDesigns: 'New Designs', navWholesaleOrder: 'Wholesale Order', adminPanel: 'Admin Panel', cart: 'Cart',
+        shopNow: 'Shop Collection', modeRetailBtn: 'Retail Prices', modeWholesaleBtn: 'Wholesale Prices',
+        statModels: 'Models', statStock: 'Units in Stock', statWholesale: 'Retail & B2B', statWholesaleSub: 'Merchant rates',
+        statShipping: 'Fast Delivery', statShippingSub: 'All governorates', deptBadge: 'Main Departments',
+        deptTitle: 'Women • Men • Kids • New Designs', catWomen: 'Women', catWomenSub: 'Dresses, pajamas, tracksuits & abayas',
+        catMen: 'Men', catMenSub: 'Sweatshirts, shirts, jackets & pants', catKids: 'Kids', catKidsSub: 'Cotton pajamas, sets & warm jackets',
+        catNew: 'New Designs', catNewSub: 'Exclusive drops & direct booking',
+        catalogTitle: 'Products with Sizes, Colors & Live Stock', searchPlaceholder: 'Search model...',
+        sortFeatured: 'Sort: Featured', sortPriceAsc: 'Price: Low to High', sortPriceDesc: 'Price: High to Low', sortStockDesc: 'Highest Stock',
+        noProducts: 'No matching products', showAll: 'Show All', inStock: 'Stock:', lowStock: 'Low', outOfStock: 'Out',
+        moq: 'MOQ:', addToCart: 'Add to Cart', sizeLbl: 'Size:', colorLbl: 'Color:',
+        ndBadge: 'New Designs Section', ndTitle: 'Latest Designs & Standalone Order Form',
+        ndSub: 'Pick a new design or submit a custom order with sizes, colors, and quantity.', ndJumpBtn: 'Go to Order Form',
+        ndFormTitle: 'New Designs Order Form', ndFormSub: 'Saved directly to Admin Panel under Orders.',
+        lblName: 'Full Name *', lblPhone: 'Phone / WhatsApp *', lblModelCode: 'Model / Code *',
+        lblSizesColors: 'Sizes & Colors *', lblQty: 'Quantity *', lblOrderType: 'Order Type', optRetail: 'Retail', optWholesale: 'Wholesale',
+        lblNotes: 'Notes or Customizations', ndSubmit: 'Submit New Design Order', orderDesign: 'Order This Design',
+        whBadge: 'Wholesale & B2B', whTitle: 'Direct Wholesale Order Form', whSub: 'Order bulk quantities directly from the factory with mixed sizes and colors.',
+        lblMerchant: 'Merchant / Store Name *', lblGov: 'Governorate *', lblTotalQty: 'Total Quantity *', lblWhModels: 'Models & Sizes *', whSubmit: 'Submit Wholesale Order',
+        cartTitle: 'Shopping Cart & Checkout', phName: 'Full Name *', phAddress: 'Detailed Address *',
+        govCairo: 'Cairo & Giza', govAlex: 'Alexandria & Delta', govUpper: 'Upper Egypt & Red Sea',
+        subtotal: 'Subtotal', shippingFee: 'Shipping Fee', grandTotal: 'Grand Total', confirmOrder: 'Confirm Order & Deduct Stock',
+        adminTitle: 'Admin Panel & Design Studio', adminSub: 'Full control over products, stock, orders, colors, and JSON backup',
+        tabProducts: 'Products', tabStock: 'Stock', tabOrders: 'Orders', tabStudio: 'Design Studio', tabSettings: 'Settings',
+        clearBtn: 'Clear', saveProductBtn: 'Save Product', colProduct: 'Product', colCat: 'Category', colRetail: 'Retail', colWholesale: 'Wholesale / MOQ',
+        colStock: 'Stock', colActions: 'Actions', colAlert: 'Stock Alert', colAdjust: 'Quick Adjust',
+        ordRetail: 'Cart Orders', ordWholesale: 'Wholesale Requests', ordNew: 'New Design Orders',
+        dsBg: 'Background (#09090b)', dsSurface: 'Card Surface (#141418)', dsGold: 'Gold Accent (#d4af37)', dsFont: 'Arabic Font', dsRadius: 'Card Radius (px)',
+        exportJson: 'Export JSON', importJson: 'Import JSON', resetDefaults: 'Reset Defaults',
+        visDept: 'Department Cards', visNd: 'New Designs Section', visWh: 'Wholesale Form', visStock: 'Stock Bar',
+        setBrand: 'Brand Name', setWhatsapp: 'WhatsApp Number', setShipCairo: 'Cairo & Giza Shipping', setShipAlex: 'Alexandria Shipping', setShipUpper: 'Upper Egypt Shipping', saveSettings: 'Save Settings',
+        toastAdded: 'Added to cart', toastSaved: 'Saved successfully', toastDeleted: 'Deleted', toastOrderOk: 'Order placed & stock updated', toastReset: 'Defaults restored'
+      }
+    };
+
+    const state = {
+      lang: 'ar',
+      mode: 'retail',
+      category: 'all',
+      style: 'all',
+      clearanceOnly: false,
+      adminTab: 'products',
+      selections: {},
+      products: [],
+      orders: [],
+      wholesaleOrders: [],
+      newDesignOrders: [],
+      cart: [],
+      settings: { ...DEFAULT_SETTINGS },
+      studio: { ...DEFAULT_STUDIO }
+    };
+
+    function readLS(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (_e) {
+        return fallback;
+      }
+    }
+    function writeLS(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch (_e) {}
+    }
+    function t(key) { return (I18N[state.lang] && I18N[state.lang][key]) || key; }
+    function fmt(n) { return `${Number(n || 0).toLocaleString()} ${state.lang === 'ar' ? 'ج.م' : 'EGP'}`; }
+
+    function showToast(msg, type = 'ok') {
+      const box = document.getElementById('toast-container');
+      const div = document.createElement('div');
+      div.className = `px-4 py-3 rounded-xl text-xs sm:text-sm font-extrabold shadow-xl border ${type === 'err' ? 'bg-red-950 text-red-100 border-red-500' : 'bg-elevated text-goldbright border-gold'}`;
+      div.textContent = msg;
+      box.appendChild(div);
+      setTimeout(() => div.remove(), 2500);
+    }
+
+    function loadState() {
+      state.products = readLS(KEYS.products, JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)));
+      state.orders = readLS(KEYS.orders, []);
+      state.wholesaleOrders = readLS(KEYS.wholesale, []);
+      state.newDesignOrders = readLS(KEYS.newDesigns, []);
+      state.cart = readLS(KEYS.cart, []);
+      state.settings = { ...DEFAULT_SETTINGS, ...(readLS(KEYS.settings, {}) || {}) };
+      state.studio = { ...DEFAULT_STUDIO, ...(readLS(KEYS.studio, {}) || {}) };
+    }
+
+    function applyStudio() {
+      const s = state.studio;
+      const root = document.documentElement;
+      root.style.setProperty('--tf-bg', s.bg);
+      root.style.setProperty('--tf-surface', s.surface);
+      root.style.setProperty('--tf-gold', s.gold);
+      root.style.setProperty('--tf-font-ar', s.font);
+      root.style.setProperty('--tf-radius', `${s.radius}px`);
+
+      document.getElementById('departments-section').classList.toggle('hidden', !s.visDept);
+      document.getElementById('new-designs-section').classList.toggle('hidden', !s.visNd);
+      document.getElementById('wholesale-order-section').classList.toggle('hidden', !s.visWh);
+      writeLS(KEYS.studio, s);
+    }
+
+    function applyStudioFromInputs() {
+      state.studio = {
+        bg: document.getElementById('ds-bg').value,
+        surface: document.getElementById('ds-surface').value,
+        gold: document.getElementById('ds-gold').value,
+        font: document.getElementById('ds-font').value,
+        radius: Number(document.getElementById('ds-radius').value || 20),
+        visDept: document.getElementById('vis-dept').checked,
+        visNd: document.getElementById('vis-nd').checked,
+        visWh: document.getElementById('vis-wh').checked,
+        visStock: document.getElementById('vis-stock').checked
+      };
+      applyStudio();
+      renderProducts();
+    }
+
+    function toggleLang() {
+      state.lang = state.lang === 'ar' ? 'en' : 'ar';
+      renderAll();
+    }
+
+    function setSaleMode(mode) {
+      state.mode = mode;
+      renderAll();
+      showToast(mode === 'wholesale' ? t('modeWholesaleBtn') : t('modeRetailBtn'));
+    }
+
+    function scrollToCatalog() {
+      document.getElementById('catalog-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function goToCategory(cat) {
+      state.category = cat;
+      state.style = 'all';
+      state.clearanceOnly = false;
+      renderFilterPills();
+      renderProducts();
+      scrollToCatalog();
+    }
+
+    function filterStockClearance() {
+      state.clearanceOnly = true;
+      state.category = 'all';
+      state.style = 'all';
+      renderFilterPills();
+      renderProducts();
+      scrollToCatalog();
+    }
+
+    function resetFilters() {
+      state.category = 'all';
+      state.style = 'all';
+      state.clearanceOnly = false;
+      document.getElementById('search-input').value = '';
+      renderFilterPills();
+      renderProducts();
+    }
+
+    function getSelection(p) {
+      if (!state.selections[p.id]) {
+        state.selections[p.id] = {
+          size: (p.sizes && p.sizes[0]) || 'M',
+          color: (p.colors && p.colors[0]) || '#d4af37'
+        };
+      }
+      return state.selections[p.id];
+    }
+
+    function pickSize(id, sz) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      getSelection(p).size = sz;
+      renderProducts();
+    }
+
+    function pickColor(id, col) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      getSelection(p).color = col;
+      renderProducts();
+    }
+
+    function addToCart(id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p || p.stock <= 0) { showToast(t('outOfStock'), 'err'); return; }
+      const sel = getSelection(p);
+      const qty = state.mode === 'wholesale' ? Math.min(p.moq || 6, p.stock) : 1;
+      const price = state.mode === 'wholesale' ? p.wholesalePrice : p.retailPrice;
+      const existing = state.cart.find(i => i.id === p.id && i.size === sel.size && i.color === sel.color && i.mode === state.mode);
+      if (existing) {
+        existing.qty = Math.min(p.stock, existing.qty + qty);
+      } else {
+        state.cart.push({ id: p.id, nameAr: p.nameAr, nameEn: p.nameEn, image: p.image, size: sel.size, color: sel.color, mode: state.mode, price, qty });
+      }
+      writeLS(KEYS.cart, state.cart);
+      renderCart();
+      showToast(`${t('toastAdded')} (${sel.size})`);
+    }
+
+    function renderFilterPills() {
+      const el = document.getElementById('filter-pills');
+      el.innerHTML = FILTER_PILLS.map(pill => {
+        const active = !state.clearanceOnly && (
+          (pill.type === 'cat' && pill.id === 'all' && state.category === 'all' && state.style === 'all') ||
+          (pill.type === 'cat' && pill.id !== 'all' && state.category === pill.id) ||
+          (pill.type === 'style' && state.style === pill.id)
+        );
+        return `<button type="button" onclick="onPillClick('${pill.type}','${pill.id}')" class="px-4 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap cursor-pointer border ${active ? 'tf-gold-btn border-goldbright' : 'bg-surface text-textsec border-borderline hover:border-gold'}">${state.lang === 'ar' ? pill.ar : pill.en}</button>`;
+      }).join('');
+    }
+
+    function onPillClick(type, id) {
+      state.clearanceOnly = false;
+      if (type === 'cat') {
+        state.category = id;
+        state.style = 'all';
+      } else {
+        state.style = state.style === id ? 'all' : id;
+      }
+      renderFilterPills();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const q = (document.getElementById('search-input').value || '').trim().toLowerCase();
+      const sort = document.getElementById('sort-select').value;
+      const isWh = state.mode === 'wholesale';
+
+      let list = state.products.filter(p => {
+        const catOk = state.category === 'all' || p.category === state.category;
+        const styleOk = state.style === 'all' || p.style === state.style;
+        const stockOk = !state.clearanceOnly || p.stock <= 12;
+        const qOk = !q || p.nameAr.toLowerCase().includes(q) || p.nameEn.toLowerCase().includes(q);
+        return catOk && styleOk && stockOk && qOk;
+      });
+
+      if (sort === 'price-asc') list.sort((a, b) => (isWh ? a.wholesalePrice : a.retailPrice) - (isWh ? b.wholesalePrice : b.retailPrice));
+      if (sort === 'price-desc') list.sort((a, b) => (isWh ? b.wholesalePrice : b.retailPrice) - (isWh ? a.wholesalePrice : a.retailPrice));
+      if (sort === 'stock-desc') list.sort((a, b) => b.stock - a.stock);
+
+      const grid = document.getElementById('products-grid');
+      const empty = document.getElementById('products-empty');
+      if (!list.length) { grid.innerHTML = ''; empty.classList.remove('hidden'); return; }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = list.map(p => {
+        const sel = getSelection(p);
+        const price = isWh ? p.wholesalePrice : p.retailPrice;
+        const stockClass = p.stock === 0 ? 'text-red-400' : (p.stock < 10 ? 'text-amber-300' : 'text-emerald-400');
+        return `
+        <article class="tf-card overflow-hidden flex flex-col">
+          <div class="relative aspect-[4/4.6] bg-elevated overflow-hidden">
+            <img src="${p.image}" alt="${p.nameEn}" onerror="this.src='https://placehold.co/600x760/141418/e5c158?text=TOP+FASHION'" class="w-full h-full object-cover" />
+            <span class="absolute top-3 start-3 px-2.5 py-1 rounded-full text-[11px] font-extrabold ${isWh ? 'tf-gold-btn' : 'bg-bgmain/90 text-textmain border border-borderline'}">${isWh ? t('navWholesale') : t('navRetail')}</span>
+            <span class="absolute top-3 end-3 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-bgmain/90 border border-borderline ${stockClass}">${t('inStock')} ${p.stock}</span>
+          </div>
+
+          <div class="p-4 flex flex-col flex-1 gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="text-sm sm:text-base font-extrabold text-textmain leading-snug">${state.lang === 'ar' ? p.nameAr : p.nameEn}</h3>
+              <span class="text-sm sm:text-base font-extrabold text-goldbright whitespace-nowrap">${fmt(price)}</span>
+            </div>
+
+            ${state.studio.visStock ? `
+            <div>
+              <div class="flex justify-between text-[11px] font-bold mb-1 ${stockClass}">
+                <span>${t('inStock')} ${p.stock}</span>
+                <span>${t('moq')} ${p.moq}</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-elevated overflow-hidden">
+                <div class="h-full bg-goldbright" style="width:${Math.min(100, (p.stock / 45) * 100)}%"></div>
+              </div>
+            </div>` : ''}
+
+            <div class="flex items-end justify-between gap-2 mt-auto">
+              <div>
+                <span class="block text-[11px] font-bold text-textsec mb-1">${t('sizeLbl')}</span>
+                <div class="flex flex-wrap gap-1">
+                  ${(p.sizes || []).map(sz => `<button type="button" onclick="pickSize('${p.id}','${sz}')" class="tf-size-pill cursor-pointer ${sel.size === sz ? 'active' : ''}">${sz}</button>`).join('')}
+                </div>
+              </div>
+              <div class="text-end">
+                <span class="block text-[11px] font-bold text-textsec mb-1">${t('colorLbl')}</span>
+                <div class="flex items-center gap-1.5">
+                  ${(p.colors || []).map(col => `<button type="button" onclick="pickColor('${p.id}','${col}')" class="tf-swatch cursor-pointer ${sel.color === col ? 'active' : ''}" style="background:${col}"></button>`).join('')}
+                </div>
+              </div>
+            </div>
+
+            <button type="button" onclick="addToCart('${p.id}')" ${p.stock === 0 ? 'disabled' : ''} class="w-full py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer ${p.stock === 0 ? 'bg-elevated text-textmuted cursor-not-allowed' : 'tf-gold-btn'}">
+              <i class="fa-solid fa-cart-plus me-1"></i>${p.stock === 0 ? t('outOfStock') : t('addToCart')}
+            </button>
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    function renderNewDesigns() {
+      const items = state.products.filter(p => p.category === 'new');
+      document.getElementById('new-designs-grid').innerHTML = items.map(p => `
+        <div class="tf-card overflow-hidden flex flex-col">
+          <div class="aspect-[4/4.5] bg-elevated overflow-hidden">
+            <img src="${p.image}" alt="${p.nameEn}" onerror="this.src='https://placehold.co/600x700/141418/e5c158?text=New'" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-4 flex flex-col flex-1 gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-extrabold text-textmain text-base">${state.lang === 'ar' ? p.nameAr : p.nameEn}</h3>
+              <span class="text-goldbright font-extrabold text-sm">${fmt(p.retailPrice)}</span>
+            </div>
+            <p class="text-xs text-textsec">${t('inStock')} ${p.stock} • ${t('moq')} ${p.moq}</p>
+            <button type="button" onclick="prefillNewDesign('${p.id}')" class="mt-auto w-full py-2.5 rounded-xl tf-gold-btn text-xs sm:text-sm cursor-pointer">${t('orderDesign')}</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function prefillNewDesign(id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('nd-model').value = p.nameEn;
+      document.getElementById('new-design-order-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function submitNewDesignOrder(e) {
+      e.preventDefault();
+      state.newDesignOrders.unshift({
+        id: 'ND-' + Date.now().toString().slice(-4),
+        name: document.getElementById('nd-name').value.trim(),
+        phone: document.getElementById('nd-phone').value.trim(),
+        model: document.getElementById('nd-model').value.trim(),
+        variants: document.getElementById('nd-variants').value.trim(),
+        qty: Number(document.getElementById('nd-qty').value || 1),
+        type: document.getElementById('nd-type').value,
+        notes: document.getElementById('nd-notes').value.trim()
+      });
+      writeLS(KEYS.newDesigns, state.newDesignOrders);
+      e.target.reset();
+      showToast(t('toastSaved'));
+      renderAdmin();
+    }
+
+    function submitWholesaleOrder(e) {
+      e.preventDefault();
+      state.wholesaleOrders.unshift({
+        id: 'WH-' + Date.now().toString().slice(-4),
+        merchant: document.getElementById('wh-merchant').value.trim(),
+        phone: document.getElementById('wh-phone').value.trim(),
+        gov: document.getElementById('wh-gov').value.trim(),
+        qty: Number(document.getElementById('wh-qty').value || 6),
+        models: document.getElementById('wh-models').value.trim()
+      });
+      writeLS(KEYS.wholesale, state.wholesaleOrders);
+      e.target.reset();
+      showToast(t('toastSaved'));
+      renderAdmin();
+    }
+
+    function openCart() {
+      const d = document.getElementById('cart-drawer');
+      d.classList.remove('hidden');
+      d.setAttribute('aria-hidden', 'false');
+      renderCart();
+    }
+    function closeCart() {
+      const d = document.getElementById('cart-drawer');
+      d.classList.add('hidden');
+      d.setAttribute('aria-hidden', 'true');
+    }
+
+    function renderCart() {
+      document.getElementById('cart-badge').textContent = state.cart.reduce((s, i) => s + i.qty, 0);
+      const wrap = document.getElementById('cart-items');
+      if (!state.cart.length) {
+        wrap.innerHTML = `<p class="text-center text-textsec py-12 text-sm">${state.lang === 'ar' ? 'السلة فارغة' : 'Cart is empty'}</p>`;
+      } else {
+        wrap.innerHTML = state.cart.map((item, idx) => `
+          <div class="tf-card p-3 flex items-center gap-3">
+            <img src="${item.image}" class="w-14 h-16 rounded-lg object-cover bg-elevated" />
+            <div class="flex-1 min-w-0">
+              <p class="text-xs font-extrabold text-textmain truncate">${state.lang === 'ar' ? item.nameAr : item.nameEn}</p>
+              <p class="text-[11px] text-textsec">${item.size} • ${item.mode === 'wholesale' ? t('navWholesale') : t('navRetail')}</p>
+              <p class="text-xs font-extrabold text-goldbright mt-1">${fmt(item.price * item.qty)}</p>
+            </div>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="changeCartQty(${idx},-1)" class="w-6 h-6 rounded bg-elevated text-textmain border border-borderline text-xs cursor-pointer">-</button>
+              <span class="w-6 text-center text-xs font-bold">${item.qty}</span>
+              <button type="button" onclick="changeCartQty(${idx},1)" class="w-6 h-6 rounded bg-elevated text-textmain border border-borderline text-xs cursor-pointer">+</button>
+            </div>
+          </div>
+        `).join('');
+      }
+      const sub = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const gov = document.getElementById('chk-gov').value;
+      const ship = !state.cart.length ? 0 : (gov === 'cairo' ? Number(state.settings.shipCairo) : (gov === 'alex' ? Number(state.settings.shipAlex) : Number(state.settings.shipUpper)));
+      document.getElementById('cart-subtotal').textContent = fmt(sub);
+      document.getElementById('cart-shipping').textContent = fmt(ship);
+      document.getElementById('cart-total').textContent = fmt(sub + ship);
+    }
+
+    function changeCartQty(idx, delta) {
+      const item = state.cart[idx];
+      if (!item) return;
+      const p = state.products.find(x => x.id === item.id);
+      const next = item.qty + delta;
+      if (next <= 0) state.cart.splice(idx, 1);
+      else if (p && next <= p.stock) item.qty = next;
+      writeLS(KEYS.cart, state.cart);
+      renderCart();
+    }
+
+    function submitCartOrder(e) {
+      e.preventDefault();
+      if (!state.cart.length) return;
+      const gov = document.getElementById('chk-gov').value;
+      const sub = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const ship = gov === 'cairo' ? Number(state.settings.shipCairo) : (gov === 'alex' ? Number(state.settings.shipAlex) : Number(state.settings.shipUpper));
+
+      state.cart.forEach(item => {
+        const p = state.products.find(x => x.id === item.id);
+        if (p) p.stock = Math.max(0, p.stock - item.qty);
+      });
+
+      state.orders.unshift({
+        id: 'TF-' + Date.now().toString().slice(-4),
+        name: document.getElementById('chk-name').value.trim(),
+        phone: document.getElementById('chk-phone').value.trim(),
+        address: document.getElementById('chk-address').value.trim(),
+        total: sub + ship,
+        items: [...state.cart]
+      });
+
+      state.cart = [];
+      writeLS(KEYS.products, state.products);
+      writeLS(KEYS.orders, state.orders);
+      writeLS(KEYS.cart, state.cart);
+      e.target.reset();
+      closeCart();
+      renderAll();
+      showToast(t('toastOrderOk'));
+    }
+
+    function openAdminModal() {
+      const m = document.getElementById('admin-modal');
+      m.classList.remove('hidden');
+      m.setAttribute('aria-hidden', 'false');
+      switchAdminTab(state.adminTab);
+    }
+    function closeAdminModal() {
+      const m = document.getElementById('admin-modal');
+      m.classList.add('hidden');
+      m.setAttribute('aria-hidden', 'true');
+    }
+
+    function switchAdminTab(tab) {
+      state.adminTab = tab;
+      document.querySelectorAll('[data-admin-tab]').forEach(btn => btn.classList.toggle('active', btn.dataset.adminTab === tab));
+      document.querySelectorAll('.admin-panel').forEach(panel => panel.classList.toggle('hidden', panel.id !== `admin-tab-${tab}`));
+      renderAdmin();
+    }
+
+    function saveAdminProduct(e) {
+      e.preventDefault();
+      const id = document.getElementById('ap-id').value;
+      const prod = {
+        id: id || 'p_' + Date.now(),
+        nameAr: document.getElementById('ap-name-ar').value.trim(),
+        nameEn: document.getElementById('ap-name-en').value.trim(),
+        category: document.getElementById('ap-cat').value,
+        style: document.getElementById('ap-style').value,
+        retailPrice: Number(document.getElementById('ap-retail').value || 0),
+        wholesalePrice: Number(document.getElementById('ap-wholesale').value || 0),
+        moq: Number(document.getElementById('ap-moq').value || 6),
+        stock: Number(document.getElementById('ap-stock').value || 0),
+        sizes: document.getElementById('ap-sizes').value.split(',').map(s => s.trim()).filter(Boolean),
+        colors: document.getElementById('ap-colors').value.split(',').map(s => s.trim()).filter(Boolean),
+        image: document.getElementById('ap-image').value.trim() || 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80'
+      };
+      const idx = state.products.findIndex(x => x.id === prod.id);
+      if (idx >= 0) state.products[idx] = prod;
+      else state.products.unshift(prod);
+      writeLS(KEYS.products, state.products);
+      clearAdminProductForm();
+      renderAll();
+      showToast(t('toastSaved'));
+    }
+
+    function editAdminProduct(id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('ap-id').value = p.id;
+      document.getElementById('ap-name-ar').value = p.nameAr;
+      document.getElementById('ap-name-en').value = p.nameEn;
+      document.getElementById('ap-cat').value = p.category;
+      document.getElementById('ap-style').value = p.style;
+      document.getElementById('ap-retail').value = p.retailPrice;
+      document.getElementById('ap-wholesale').value = p.wholesalePrice;
+      document.getElementById('ap-moq').value = p.moq;
+      document.getElementById('ap-stock').value = p.stock;
+      document.getElementById('ap-sizes').value = (p.sizes || []).join(', ');
+      document.getElementById('ap-colors').value = (p.colors || []).join(', ');
+      document.getElementById('ap-image').value = p.image;
+    }
+
+    function deleteAdminProduct(id) {
+      state.products = state.products.filter(x => x.id !== id);
+      writeLS(KEYS.products, state.products);
+      renderAll();
+      showToast(t('toastDeleted'));
+    }
+
+    function clearAdminProductForm() {
+      document.getElementById('ap-id').value = '';
+      ['ap-name-ar','ap-name-en','ap-retail','ap-wholesale','ap-image'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('ap-moq').value = 6;
+      document.getElementById('ap-stock').value = 20;
+    }
+
+    function adjustStock(id, delta) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      p.stock = Math.max(0, p.stock + delta);
+      writeLS(KEYS.products, state.products);
+      renderAll();
+    }
+
+    function saveSettingsForm(e) {
+      e.preventDefault();
+      state.settings = {
+        brand: document.getElementById('set-brand').value.trim(),
+        whatsapp: document.getElementById('set-whatsapp').value.trim(),
+        shipCairo: Number(document.getElementById('set-ship-cairo').value || 60),
+        shipAlex: Number(document.getElementById('set-ship-alex').value || 80),
+        shipUpper: Number(document.getElementById('set-ship-upper').value || 105)
+      };
+      writeLS(KEYS.settings, state.settings);
+      renderAll();
+      showToast(t('toastSaved'));
+    }
+
+    function exportBackupJSON() {
+      const data = {
+        products: state.products,
+        orders: state.orders,
+        wholesaleOrders: state.wholesaleOrders,
+        newDesignOrders: state.newDesignOrders,
+        settings: state.settings,
+        studio: state.studio
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'top-fashion-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importBackupJSON(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const d = JSON.parse(reader.result);
+          if (Array.isArray(d.products)) { state.products = d.products; writeLS(KEYS.products, state.products); }
+          if (Array.isArray(d.orders)) { state.orders = d.orders; writeLS(KEYS.orders, state.orders); }
+          if (Array.isArray(d.wholesaleOrders)) { state.wholesaleOrders = d.wholesaleOrders; writeLS(KEYS.wholesale, state.wholesaleOrders); }
+          if (Array.isArray(d.newDesignOrders)) { state.newDesignOrders = d.newDesignOrders; writeLS(KEYS.newDesigns, state.newDesignOrders); }
+          if (d.settings) { state.settings = { ...DEFAULT_SETTINGS, ...d.settings }; writeLS(KEYS.settings, state.settings); }
+          if (d.studio) { state.studio = { ...DEFAULT_STUDIO, ...d.studio }; applyStudio(); }
+          renderAll();
+          showToast(t('toastSaved'));
+        } catch (_err) { showToast('JSON Error', 'err'); }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetAllDefaults() {
+      Object.values(KEYS).forEach(k => { try { localStorage.removeItem(k); } catch (_e) {} });
+      loadState();
+      applyStudio();
+      renderAll();
+      showToast(t('toastReset'));
+    }
+
+    function renderAdmin() {
+      document.getElementById('admin-products-tbody').innerHTML = state.products.map(p => `
+        <tr>
+          <td class="px-4 py-3 font-bold">${state.lang === 'ar' ? p.nameAr : p.nameEn}</td>
+          <td class="px-4 py-3 text-textsec">${p.category}</td>
+          <td class="px-4 py-3 text-goldbright font-bold">${fmt(p.retailPrice)}</td>
+          <td class="px-4 py-3">${fmt(p.wholesalePrice)} <span class="text-textmuted text-xs">(${p.moq})</span></td>
+          <td class="px-4 py-3 font-bold ${p.stock < 10 ? 'text-amber-300' : 'text-emerald-400'}">${p.stock}</td>
+          <td class="px-4 py-3 text-center whitespace-nowrap">
+            <button type="button" onclick="editAdminProduct('${p.id}')" class="px-2.5 py-1 rounded bg-elevated text-goldbright border border-borderline text-xs cursor-pointer me-1"><i class="fa-solid fa-pen"></i></button>
+            <button type="button" onclick="deleteAdminProduct('${p.id}')" class="px-2.5 py-1 rounded bg-red-950 text-red-200 border border-red-700 text-xs cursor-pointer"><i class="fa-solid fa-trash"></i></button>
+          </td>
+        </tr>
+      `).join('');
+
+      document.getElementById('admin-stock-tbody').innerHTML = state.products.map(p => `
+        <tr>
+          <td class="px-4 py-3 font-bold">${state.lang === 'ar' ? p.nameAr : p.nameEn}</td>
+          <td class="px-4 py-3 font-bold ${p.stock === 0 ? 'text-red-400' : (p.stock < 10 ? 'text-amber-300' : 'text-emerald-400')}">${p.stock === 0 ? t('outOfStock') : (p.stock < 10 ? t('lowStock') : 'OK')}</td>
+          <td class="px-4 py-3 text-center">
+            <button type="button" onclick="adjustStock('${p.id}',-5)" class="px-2.5 py-1 rounded bg-elevated border border-borderline cursor-pointer">-5</button>
+            <button type="button" onclick="adjustStock('${p.id}',-1)" class="px-2.5 py-1 rounded bg-elevated border border-borderline cursor-pointer">-</button>
+            <span class="mx-2 font-extrabold text-goldbright">${p.stock}</span>
+            <button type="button" onclick="adjustStock('${p.id}',1)" class="px-2.5 py-1 rounded bg-elevated border border-borderline cursor-pointer">+</button>
+            <button type="button" onclick="adjustStock('${p.id}',5)" class="px-2.5 py-1 rounded bg-elevated border border-borderline cursor-pointer">+5</button>
+          </td>
+        </tr>
+      `).join('');
+
+      document.getElementById('admin-orders-retail').innerHTML = state.orders.length
+        ? state.orders.map(o => `<div class="p-3 rounded-xl bg-elevated border border-borderline"><p class="font-extrabold text-textmain">#${o.id} — ${o.name}</p><p class="text-textsec">${o.phone} • ${fmt(o.total)}</p></div>`).join('')
+        : '<p class="text-textmuted">—</p>';
+
+      document.getElementById('admin-orders-wholesale').innerHTML = state.wholesaleOrders.length
+        ? state.wholesaleOrders.map(o => `<div class="p-3 rounded-xl bg-elevated border border-borderline"><p class="font-extrabold text-textmain">#${o.id} — ${o.merchant}</p><p class="text-textsec">${o.phone} • ${o.gov} • ${o.qty}</p></div>`).join('')
+        : '<p class="text-textmuted">—</p>';
+
+      document.getElementById('admin-orders-new').innerHTML = state.newDesignOrders.length
+        ? state.newDesignOrders.map(o => `<div class="p-3 rounded-xl bg-elevated border border-borderline"><p class="font-extrabold text-textmain">#${o.id} — ${o.name}</p><p class="text-textsec">${o.model} (${o.variants}) ×${o.qty}</p></div>`).join('')
+        : '<p class="text-textmuted">—</p>';
+
+      document.getElementById('ds-bg').value = state.studio.bg;
+      document.getElementById('ds-surface').value = state.studio.surface;
+      document.getElementById('ds-gold').value = state.studio.gold;
+      document.getElementById('ds-font').value = state.studio.font;
+      document.getElementById('ds-radius').value = state.studio.radius;
+      document.getElementById('vis-dept').checked = !!state.studio.visDept;
+      document.getElementById('vis-nd').checked = !!state.studio.visNd;
+      document.getElementById('vis-wh').checked = !!state.studio.visWh;
+      document.getElementById('vis-stock').checked = !!state.studio.visStock;
+
+      document.getElementById('set-brand').value = state.settings.brand;
+      document.getElementById('set-whatsapp').value = state.settings.whatsapp;
+      document.getElementById('set-ship-cairo').value = state.settings.shipCairo;
+      document.getElementById('set-ship-alex').value = state.settings.shipAlex;
+      document.getElementById('set-ship-upper').value = state.settings.shipUpper;
+    }
+
+    function renderAll() {
+      const isAr = state.lang === 'ar';
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+      document.getElementById('lang-btn-label').textContent = isAr ? 'EN' : 'عربي';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
+
+      document.getElementById('header-brand-name').textContent = state.settings.brand;
+      document.getElementById('footer-copy').textContent = `© 2026 ${state.settings.brand}`;
+      document.getElementById('footer-contact').textContent = state.settings.whatsapp;
+      document.getElementById('mode-status-text').textContent = state.mode === 'wholesale'
+        ? (isAr ? 'الوضع الحالي: جملة (Wholesale)' : 'Current Mode: Wholesale')
+        : (isAr ? 'الوضع الحالي: قطاعي (Retail)' : 'Current Mode: Retail');
+
+      document.getElementById('stat-models').textContent = state.products.length;
+      document.getElementById('stat-stock-total').textContent = state.products.reduce((s, p) => s + Number(p.stock || 0), 0);
+
+      ['women', 'men', 'kids', 'new'].forEach(cat => {
+        const el = document.getElementById(`dept-count-${cat}`);
+        if (el) el.textContent = state.products.filter(p => p.category === cat).length;
+      });
+
+      const isWh = state.mode === 'wholesale';
+      ['mode-btn-retail-desk', 'mode-btn-retail-mob'].forEach(id => {
+        const b = document.getElementById(id);
+        if (b) b.className = !isWh ? 'px-4 py-2 rounded-xl tf-gold-btn text-xs sm:text-sm cursor-pointer' : 'px-4 py-2 rounded-xl bg-elevated text-textsec border border-borderline text-xs sm:text-sm font-bold cursor-pointer';
+      });
+      ['mode-btn-wholesale-desk', 'mode-btn-wholesale-mob'].forEach(id => {
+        const b = document.getElementById(id);
+        if (b) b.className = isWh ? 'px-4 py-2 rounded-xl tf-gold-btn text-xs sm:text-sm cursor-pointer' : 'px-4 py-2 rounded-xl bg-elevated text-goldbright border border-gold/50 text-xs sm:text-sm font-bold cursor-pointer';
+      });
+
+      renderFilterPills();
+      renderProducts();
+      renderNewDesigns();
+      renderCart();
+      renderAdmin();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      applyStudio();
+      renderAll();
+
+      document.getElementById('lang-toggle-btn').addEventListener('click', toggleLang);
+      document.getElementById('admin-toggle-btn').addEventListener('click', openAdminModal);
+      document.getElementById('cart-open-btn').addEventListener('click', openCart);
+      document.getElementById('brand-home-btn').addEventListener('click', () => { resetFilters(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+      document.getElementById('admin-modal').addEventListener('click', e => {
+        if (e.target.id === 'admin-modal') closeAdminModal();
+      });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          closeAdminModal();
+          closeCart();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
